@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zodiac Game Archive | Ten Days of End</title>
+    <meta
+      name="description"
+      content="Full zodiac game archive sourced from game.txt, organized into a consistent flowing dossier layout."
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/cursor.css" />
+  </head>
+  <body data-page="zodiac">
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="site-header__inner">
+          <a class="brand" href="index.html">
+            <span class="brand__mark" data-copy="brand-mark"></span>
+            <span>
+              <p class="brand__title" data-copy="brand-title"></p>
+              <p class="brand__subtitle">Zodiac Game Archive</p>
+            </span>
+          </a>
+          <nav class="site-nav">
+            <a data-nav="home" href="index.html"></a>
+            <a data-nav="zodiac" href="zodiac.html"></a>
+            <a data-nav="setting" href="setting.html"></a>
+            <a data-nav="characters" href="characters.html"></a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section class="zodiac-hero">
+          <div class="zodiac-hero__inner">
+            <div class="zodiac-hero__text">
+              <p class="eyebrow" data-copy="hero-eyebrow"></p>
+              <h1 class="zodiac-hero__title" data-copy="hero-title"></h1>
+              <p class="zodiac-hero__desc">
+                <span data-copy="hero-desc-before"></span>
+                <code>game.txt</code>
+                <span data-copy="hero-desc-after"></span>
+              </p>
+            </div>
+            <div class="zodiac-hero__stats" data-zodiac-stats></div>
+          </div>
+        </section>
+
+        <section class="section section--compact">
+          <div class="zodiac-index-bar">
+            <div class="zodiac-index-bar__label">
+              <p class="eyebrow" data-copy="index-eyebrow"></p>
+              <p class="zodiac-index-bar__hint" data-copy="index-hint"></p>
+            </div>
+            <div class="index-chip-grid" data-zodiac-index></div>
+          </div>
+        </section>
+
+        <section class="section section--compact">
+          <div class="zodiac-overview-grid" data-zodiac-overview></div>
+        </section>
+
+        <section class="section">
+          <div class="zodiac-section-head">
+            <div>
+              <p class="eyebrow" data-copy="archive-eyebrow"></p>
+              <h2 class="section-title" data-copy="archive-title"></h2>
+            </div>
+            <p class="zodiac-section-desc" data-copy="archive-desc"></p>
+          </div>
+          <div class="zodiac-archive-grid" data-zodiac-archive></div>
+        </section>
+
+        <section class="section">
+          <div class="zodiac-section-head">
+            <div>
+              <p class="eyebrow" data-copy="guide-eyebrow"></p>
+              <h2 class="section-title" data-copy="guide-title"></h2>
+            </div>
+            <p class="zodiac-section-desc" data-copy="guide-desc"></p>
+          </div>
+          <div class="zodiac-reading-grid" data-zodiac-guide></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer__inner">
+          <p data-copy="footer-copy"></p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/app.js"></script>
+    <script src="assets/cursor.js"></script>
+    <script src="assets/zodiac-game-data.js"></script>
+    <script src="assets/zodiac-render.js"></script>
+  </body>
+</html>

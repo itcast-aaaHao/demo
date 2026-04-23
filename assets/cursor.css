@@ -1,0 +1,125 @@
+/* ============================================================
+   磁吸光标 — Magnetic Cursor
+   Corner-bracket style pointer that snaps to interactive
+   elements, themed in dark crimson + gold.
+   ============================================================ */
+
+/* Hide the native cursor globally */
+*, *::before, *::after {
+  cursor: none !important;
+}
+
+/* ---- Cursor wrapper --------------------------------------- */
+
+.mg-cursor {
+  --size:    22px;         /* default bracket size           */
+  --corner:  6px;          /* L-arm length                   */
+  --thick:   2px;          /* border thickness               */
+  --color:   rgba(209, 43, 43, 0.90);   /* crimson           */
+  --glow:    rgba(209, 43, 43, 0.45);   /* glow shadow       */
+  --dot-r:   3px;          /* center dot radius              */
+
+  position: fixed;
+  top: 0; left: 0;
+  width:  var(--size);
+  height: var(--size);
+  /* Center the cursor on the actual mouse point */
+  transform: translate(calc(-50%), calc(-50%));
+  pointer-events: none;
+  z-index: 99999;
+  will-change: transform, width, height;
+}
+
+/* ---- Four corner L-brackets ------------------------------- */
+
+.mg-cursor__corner {
+  position: absolute;
+  width:  var(--corner);
+  height: var(--corner);
+  border-color: var(--color);
+  border-style: solid;
+  transition:
+    border-color 200ms ease,
+    box-shadow   200ms ease,
+    opacity      200ms ease;
+  /* subtle glow on each corner */
+  filter: drop-shadow(0 0 4px var(--glow));
+}
+
+/* Position each corner */
+.mg-cursor__corner:nth-child(1) { top: 0;   left:  0;  border-width: var(--thick) 0 0 var(--thick); }
+.mg-cursor__corner:nth-child(2) { top: 0;   right: 0;  border-width: var(--thick) var(--thick) 0 0; }
+.mg-cursor__corner:nth-child(3) { bottom: 0; left:  0; border-width: 0 0 var(--thick) var(--thick); }
+.mg-cursor__corner:nth-child(4) { bottom: 0; right: 0; border-width: 0 var(--thick) var(--thick) 0; }
+
+/* ---- Center dot ------------------------------------------- */
+
+.mg-cursor__dot {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width:  calc(var(--dot-r) * 2);
+  height: calc(var(--dot-r) * 2);
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: 0 0 6px var(--glow), 0 0 12px var(--glow);
+  transition:
+    width  200ms ease,
+    height 200ms ease,
+    opacity 200ms ease,
+    background 200ms ease;
+  will-change: transform;
+}
+
+/* ---- State: hovering over a magnetic target --------------- */
+
+.mg-cursor.is-magnetic {
+  /* corners turn gold on magnetic snap */
+  --color:  rgba(183, 154, 107, 0.95);
+  --glow:   rgba(183, 154, 107, 0.55);
+  --thick:  1.5px;
+}
+
+.mg-cursor.is-magnetic .mg-cursor__dot {
+  width:  4px;
+  height: 4px;
+  background: rgba(183, 154, 107, 0.80);
+}
+
+/* ---- State: hovering over a clickable (button/link) ------- */
+
+.mg-cursor.is-pointer {
+  --color: rgba(209, 43, 43, 1.00);
+  --glow:  rgba(209, 43, 43, 0.65);
+}
+
+.mg-cursor.is-pointer .mg-cursor__dot {
+  width:  8px;
+  height: 8px;
+  background: rgba(209, 43, 43, 0.95);
+  box-shadow: 0 0 10px rgba(209, 43, 43, 0.80), 0 0 20px rgba(209, 43, 43, 0.50);
+}
+
+/* ---- State: hovering text (reading) ----------------------- */
+
+.mg-cursor.is-text {
+  --color: rgba(183, 154, 107, 0.65);
+  --glow:  rgba(183, 154, 107, 0.30);
+}
+
+.mg-cursor.is-text .mg-cursor__dot {
+  width:  2px;
+  height: 18px;
+  border-radius: 1px;
+  background: rgba(183, 154, 107, 0.80);
+  box-shadow: none;
+}
+
+/* ---- Scales for transition (set via JS inline vars) ------- */
+
+/* Smooth width/height for magnetic snap (JS uses CSS vars directly) */
+.mg-cursor {
+  transition:
+    width  280ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
